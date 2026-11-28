@@ -26,6 +26,7 @@ def create():
         # dec91bdc-e800-11f1-b7a7-106838325962
         desc = request.form.get("text")
         # hello i am abhishek here
+        input_files = []
         for key,value in request.files.items():
             print(key,value)
 
@@ -36,12 +37,18 @@ def create():
                 if(not(os.path.exists(os.path.join(app.config['UPLOAD_FOLDER'],rec_id)))):
                     os.mkdir(os.path.join(app.config['UPLOAD_FOLDER'], rec_id))
                 file.save(os.path.join(app.config['UPLOAD_FOLDER'], rec_id,filename))
-
+                input_files.append(file.filename)
 
             #capture the discription and store it in file
 
-            with open(os.path.join(app.config['UPLOAD_FOLDER'], rec_id,"desc.text"),"w+") as f:
+            with open(os.path.join(app.config['UPLOAD_FOLDER'], rec_id,"desc.text"),"w+",encoding="utf-8") as f:
                f.write(desc)
+
+        for fl in input_files:
+            with open(os.path.join(app.config['UPLOAD_FOLDER'], rec_id,"input.txt"),"a")as f:
+                f.write(f"file '{fl}'\nduration 1\n") 
+        
+             
 
 
     return render_template("create.html",myid=myid)
@@ -61,65 +68,66 @@ def gallery():
 
 app.run(debug=True)
 
-# NOTE:
-'''
 
-Search for `UPLOAD_FOLDER|secure_filename|rec_id`
+# note:
 
-These lines handle an uploaded file in the Flask route.
 
-```python
-if file:
-```
+# Search for `UPLOAD_FOLDER|secure_filename|rec_id`
 
-Checks whether a file was actually uploaded. An empty or missing file object is considered false.
+# These lines handle an uploaded file in the Flask route.
 
-```python
-filename = secure_filename(file.filename)
-```
+# ```python
+# if file:
+# ```
 
-Cleans the uploaded filename to prevent unsafe characters or paths. For example:
+# Checks whether a file was actually uploaded. An empty or missing file object is considered false.
 
-- `../../photo.jpg` becomes `photo.jpg`
-- `my photo.jpg` becomes `my_photo.jpg`
+# ```python
+# filename = secure_filename(file.filename)
+# ```
 
-This reduces directory-traversal and invalid-filename risks.
+# Cleans the uploaded filename to prevent unsafe characters or paths. For example:
 
-```python
-if not os.path.exists(os.path.join(app.config['UPLOAD_FOLDER'], rec_id)):
-```
+# - `../../photo.jpg` becomes `photo.jpg`
+# - `my photo.jpg` becomes `my_photo.jpg`
 
-- `os.path.join(...)` builds the folder path.
-- `os.path.exists(...)` checks whether that folder already exists.
-- `not` executes the following block only if the folder is missing.
+# This reduces directory-traversal and invalid-filename risks.
 
-For example:
+# ```python
+# if not os.path.exists(os.path.join(app.config['UPLOAD_FOLDER'], rec_id)):
+# ```
 
-```text
-C:\Users\abhis\...\14.VidSnapAi\user_upload\<rec_id>
-```
+# - `os.path.join(...)` builds the folder path.
+# - `os.path.exists(...)` checks whether that folder already exists.
+# - `not` executes the following block only if the folder is missing.
 
-```python
-os.mkdir(os.path.join(app.config['UPLOAD_FOLDER'], rec_id))
-```
+# For example:
 
-Creates a folder named after `rec_id`. It acts like a separate upload folder for each recording.
+# ```text
+# C:\Users\abhis\...\14.VidSnapAi\user_upload\<rec_id>
+# ```
 
-```python
-file.save(os.path.join(app.config['UPLOAD_FOLDER'], rec_id, filename))
-```
+# ```python
+# os.mkdir(os.path.join(app.config['UPLOAD_FOLDER'], rec_id))
+# ```
 
-Saves the uploaded file inside that recording folder.
+# Creates a folder named after `rec_id`. It acts like a separate upload folder for each recording.
 
-Example final path:
+# ```python
+# file.save(os.path.join(app.config['UPLOAD_FOLDER'], rec_id, filename))
+# ```
 
-```text
-C:\Users\abhis\OneDrive\docfiles\Python Bootcamp - 2025
-\14.VidSnapAi\user_upload
-\<rec_id>\photo.jpg
-```
+# Saves the uploaded file inside that recording folder.
 
-The complete upload logic is in `main.py`.
+# Example final path:
 
-For stronger code, validate `rec_id` and use `os.makedirs(..., exist_ok=True)` rather than `os.mkdir(...)`. Otherwise, if `rec_id` contains `..` or `/`, it could create files outside the intended upload directory.
-'''
+# ```text
+# C:\Users\abhis\OneDrive\docfiles\Python Bootcamp - 2025
+# \14.VidSnapAi\user_upload
+# \<rec_id>\photo.jpg
+# ```
+
+# The complete upload logic is in `main.py`.
+
+# For stronger code, validate `rec_id` and use `os.makedirs(..., exist_ok=True)` rather than `os.mkdir(...)`. Otherwise, if `rec_id` contains `..` or `/`, it could create files outside the intended upload directory.
+
