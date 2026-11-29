@@ -13,7 +13,7 @@ def text_to_audio_fun(folder):
     print(text,folder)   
 
 def create_reel(folder):
-    output = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", f"{folder}.mp4")
+    output = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static","reels", f"{folder}.mp4")
     command = f'''ffmpeg -f concat -safe 0 -i input.txt -i output.mp3 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black" -c:v libx264 -c:a aac -shortest -r 30 -pix_fmt yuv420p "{output}"''';
     subprocess.run(command, shell=True,check=True, cwd=os.path.join(os.path.dirname(__file__), "user_upload", folder))
 
