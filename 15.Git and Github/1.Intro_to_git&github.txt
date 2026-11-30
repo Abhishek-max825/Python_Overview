@@ -9,7 +9,8 @@ Why use it?
  -> Restores older versions when something breaks.
  -> Allows multiple people to work on the same project.
  -> Helps experiment safely.
- -> The problem without version control:
+ 
+The problem without version control:
 
 index.html
 index_final.html

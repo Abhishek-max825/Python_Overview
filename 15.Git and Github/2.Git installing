@@ -1,0 +1,24 @@
+Installing Git
+
+Windows
+    -> Go to https://git-scm.com/.
+    -> Download the installer.
+
+Follow the prompts (use default settings if unsure).
+macOS
+    -> brew install git
+
+Linux (Debian/Ubuntu)
+    -> sudo apt update
+    -> sudo apt install git
+
+Configuring Git
+Run these commands in your terminal after installing Git:
+
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.editor "code --wait"  # optional, sets VS Code as editor
+
+To check your config:
+
+git config --list

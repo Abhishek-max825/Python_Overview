@@ -48,8 +48,6 @@ def create():
             with open(os.path.join(app.config['UPLOAD_FOLDER'], rec_id,"input.txt"),"a")as f:
                 f.write(f"file '{fl}'\nduration 1\n") 
         
-             
-
 
     return render_template("create.html",myid=myid)
 

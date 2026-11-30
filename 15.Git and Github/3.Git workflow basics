@@ -1,0 +1,13 @@
+Basic Git Workflow for Python Developers
+
+Git Workflow Basics
+
+Git has three key areas:
+
+   1. Working Directory – Where you edit files.
+   2. Staging Area – Where you prepare files for committing.its basically a viewing area.
+   3. Repository – Where committed changes are stored permanently.
+
+Basic flow:
+
+Edit files → git add → git commit
