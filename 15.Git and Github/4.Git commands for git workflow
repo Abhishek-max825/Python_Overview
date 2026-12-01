@@ -1,0 +1,40 @@
+git status // track any folder in git
+
+git init // initializing current working directory as git repo
+  ->git init creates a hidden folder that make sures that, the particular repo is initialized to git. 
+  -> it contains history of your repo like past commits,changes in files.
+
+git add  file_name // it adds current working directory files to staging area
+    or
+git add . // that dot adds all the files to staging area  
+
+git commit -m "initial commit" // its the initial commit which starts tracking of your repo
+
+git log // it helps to see all the commit
+
+--> once you add file to staging area you need to commit it 
+
+git log --oneline // it returns a small version of commit , we can see it in 1 to two lines.
+
+
+First Git Commands
+Let’s try:
+
+  -> mkdir my-first-git-project
+   
+  ->cd my-first-git-project
+
+  -> git init
+
+Output:
+
+Initialized empty Git repository in ...
+You’ve just created your first local Git repository.
+
+Mini Exercise :
+
+-> Install Git on your system.
+-> Configure your name and email.
+-> Create a folder named my-first-repo.
+-> Initialize it with git init.
+-> Run git status and see what it says.
