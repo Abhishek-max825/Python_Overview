@@ -38,3 +38,12 @@ Mini Exercise :
 -> Create a folder named my-first-repo.
 -> Initialize it with git init.
 -> Run git status and see what it says.
+
+Practice Challenge
+
+-> Create a folder git-practice.
+-> Initialize it as a Git repo.
+-> Add a file notes.txt with some text.
+-> Stage and commit it with a clear message.
+-> Modify notes.txt and commit the change.
+-> Run git log --oneline to see your commit
