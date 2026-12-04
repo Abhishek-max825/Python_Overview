@@ -1,0 +1,68 @@
+Removing files from git repository
+
+Removing Files from Git
+
+Remove File from Repository and Disk
+ -> git rm file.txt
+ -> git commit -m "Remove file.txt"
+
+Remove File from Repository but Keep on Disk
+ -> git rm --cached file.txt
+ -> git commit -m "Stop tracking file.txt"
+
+This is useful when you accidentally committed a file that should be ignored.
+
+Moving/Renaming Files
+Git tracks file movements:
+
+ -> git mv oldname.txt newname.txt
+ ->git commit -m "Rename oldname.txt to newname.txt"
+
+This is equivalent to:
+
+mv oldname.txt newname.txt
+git rm oldname.txt
+git add newname.txt
+
+Practical Examples
+Example 1: Fixing a Mistake
+# You accidentally staged a file
+  -> git add passwords.txt
+ 
+# Unstage it
+  -> git restore --staged passwords.txt
+ 
+# Add it to .gitignore
+  -> echo "passwords.txt" >> .gitignore
+ 
+# Stage and commit .gitignore
+  -> git add .gitignore
+  -> git commit -m "Add .gitignore to exclude sensitive files"
+
+Example 2: Cleaning Up Working Directory
+# See what's changed
+  -> git status
+ 
+# Review the changes
+  -> git diff
+ 
+# Discard changes to a specific file
+  -> git restore style.css
+ 
+# Or discard all changes
+  -> git restore .
+
+Command Summary
+Command	Description
+ 
+    git status	 -> Show working tree status
+    git diff     ->	Show unstaged changes
+    git diff --staged	-> Show staged changes
+    git restore [file]  -?	Discard working directory changes
+    git restore --staged [file]	-> Unstage files
+    git reset --soft HEAD~1	-> Undo last commit, keep changes staged
+    git reset HEAD~1	-> Undo last commit, keep changes unstaged
+    git reset --hard HEAD~1 -> 	Undo last commit, discard changes
+    git rm [file]	-> Remove file from repository
+    git rm --cached [file] -> 	Stop tracking file
+    git mv [old] [new] -> Rename/move file
