@@ -1,0 +1,59 @@
+Creating a gitignore file
+
+-? Not all files should be tracked by Git (e.g., passwords, compiled files, system files).
+
+Creating .gitignore
+
+Create a .gitignore file in your repository root:
+
+-> touch .gitignore
+
+Common .gitignore Patterns
+# Ignore specific files
+secret.txt
+config.env
+ 
+# Ignore file types
+*.log
+*.tmp
+*.cache
+ 
+# Ignore directories
+node_modules/
+build/
+dist/
+ 
+# Ignore files in any directory
+**/*.bak
+ 
+# Exception: Track this file even if ignored
+!important.log 
+
+Global .gitignore
+Set up a global ignore file for all repositories:
+
+git config --global core.excludesfile ~/.gitignore_global
+
+Common .gitignore Templates
+For Node.js projects:
+
+node_modules/
+npm-debug.log
+.env
+dist/
+*.log
+For Python projects:
+
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+*.egg-info/
+For IDE/Editor files:
+
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
