@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-12. Hands On Python Projects/*.pdf  
+12. Hands On Python Projects/*.pdf 
+ 
 .venv/
 .venv-old/
 .vscode/ 
