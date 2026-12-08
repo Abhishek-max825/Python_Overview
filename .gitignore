@@ -3,8 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-12. Hands On Python Projects/*.pdf 
-data-science-handbook/*.pdf
+*pdf/
  
 .venv/
 .venv-old/
